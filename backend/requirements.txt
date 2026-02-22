@@ -1,0 +1,7 @@
+django
+djangorestframework
+docker  # Python orqali Docker'ni boshqarish uchun
+psycopg2-binary
+python-dotenv
+requests
+psutil
