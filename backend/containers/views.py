@@ -30,6 +30,5 @@ class StressTestView(APIView):
 class SystemStatsView(APIView):
     def get(self, request):
         service = DockerService()
-        # Biz yaratgan 'get_system_stats' metodini chaqiramiz
         data = service.get_system_stats()
         return Response(data)

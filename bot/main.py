@@ -5,8 +5,6 @@ from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, Callb
 
 API_BASE = "http://127.0.0.1:8000/api/containers/"
 logging.basicConfig(level=logging.INFO)
-
-# Asosiy menyu tugmalari
 def main_menu_keyboard():
     keyboard = [
         [InlineKeyboardButton("📊 Konteynerlar", callback_data='list'),
@@ -16,8 +14,6 @@ def main_menu_keyboard():
         [InlineKeyboardButton("🛑 Tozalash", callback_data='stop_all')]
     ]
     return InlineKeyboardMarkup(keyboard)
-
-# Orqaga qaytish tugmasi
 def back_button():
     return InlineKeyboardMarkup([[InlineKeyboardButton("⬅️ Orqaga", callback_data='main_menu')]])
 

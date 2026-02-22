@@ -1,7 +1,7 @@
 import docker
-import time  # 'time' moduli qo'shildi
+import time
 import sys
-import psutil  # Yangi import
+import psutil
 
 class DockerService:
     def __init__(self):
@@ -40,11 +40,9 @@ class DockerService:
             return None
 
     def stop_all_containers(self):
-        """Barcha yaratilgan test konteynerlarini to'xtatish"""
         if not self.client: return
         try:
             for container in self.client.containers.list():
-                # Bizning loyihaga tegishli konteynerlarni tozalaymiz
                 if any(x in container.name for x in ["sentinel_node", "stress_test"]):
                     container.stop()
                     container.remove()
@@ -56,17 +54,15 @@ class DockerService:
         """Intel Core Ultra 7 protsessorini 100% yuklash"""
         if not self.client: return None
         try:
-            # Yangi va zamonaviy 'stress-ng' obrazidan foydalanamiz
             container = self.client.containers.run(
                 "alexeiled/stress-ng",
-                f"--cpu 16 --timeout {timeout}s", # 16 ta yadro uchun
+                f"--cpu 16 --timeout {timeout}s",
                 detach=True,
                 name=f"stress_test_{int(time.time())}",
-                remove=True # Test tugagach o'zini o'chiradi
+                remove=True
             )
             return container.short_id
         except Exception as e:
-            # Xatoni terminalga aniq chiqarish
             print(f"STRESS ERROR: {e}", file=sys.stderr)
             return None
 
